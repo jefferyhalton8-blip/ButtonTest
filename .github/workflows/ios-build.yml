@@ -32,8 +32,15 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             build
 
-      - name: Upload compiled app
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p build/Payload
+          cp -R build/DerivedData/Build/Products/Debug-iphoneos/ButtonTest.app build/Payload/
+          cd build
+          /usr/bin/zip -qry ButtonTest.ipa Payload
+
+      - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
-          name: ButtonTest-unsigned-app
-          path: build/DerivedData/Build/Products/Debug-iphoneos/ButtonTest.app
+          name: ButtonTest-unsigned-IPA
+          path: build/ButtonTest.ipa
